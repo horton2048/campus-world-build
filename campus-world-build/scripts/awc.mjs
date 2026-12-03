@@ -69,13 +69,16 @@ function child(args, cwd, stdio = 'inherit') {
 // Standalone installations use the host CLI when no runtime snapshot is present.
 if (!fs.existsSync(runtime)) {
   const probeOnly = ['check', 'setup'].includes(argv[0]);
-  const result = spawnSync('awc', probeOnly ? ['help'] : argv, {
+  const executable = process.env.CAMPUS_WORLD_CLI || 'douyin-world';
+  const help = executable.endsWith('douyin-world') ? '--help' : 'help';
+  const args = probeOnly || (argv.length === 1 && argv[0] === 'help') ? [help] : argv;
+  const result = spawnSync(executable, args, {
     shell: false, stdio: probeOnly ? 'pipe' : 'inherit', encoding: 'utf8'
   });
   if (probeOnly || result.error) {
     json({ ok: result.status === 0, cliHelpVerified: probeOnly && result.status === 0,
-      source: 'PATH', error: result.error?.message,
-      next: result.status === 0 ? undefined : 'Install the Ultra awc CLI and make it available on PATH.' });
+      source: executable, error: result.error?.message,
+      next: result.status === 0 ? undefined : 'Set CAMPUS_WORLD_CLI to your installed CLI executable.' });
   }
   process.exit(result.status ?? 1);
 }
