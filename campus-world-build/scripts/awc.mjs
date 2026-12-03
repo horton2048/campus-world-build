@@ -66,6 +66,20 @@ function child(args, cwd, stdio = 'inherit') {
   return result;
 }
 
+// Standalone installations use the host CLI when no runtime snapshot is present.
+if (!fs.existsSync(runtime)) {
+  const probeOnly = ['check', 'setup'].includes(argv[0]);
+  const result = spawnSync('awc', probeOnly ? ['help'] : argv, {
+    shell: false, stdio: probeOnly ? 'pipe' : 'inherit', encoding: 'utf8'
+  });
+  if (probeOnly || result.error) {
+    json({ ok: result.status === 0, cliHelpVerified: probeOnly && result.status === 0,
+      source: 'PATH', error: result.error?.message,
+      next: result.status === 0 ? undefined : 'Install the Ultra awc CLI and make it available on PATH.' });
+  }
+  process.exit(result.status ?? 1);
+}
+
 try {
   const state = inspect();
   if (argv[0] === 'check') {

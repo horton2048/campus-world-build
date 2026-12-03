@@ -20,9 +20,11 @@
 
 > 请读取 https://github.com/horton2048/campus-world-build 中的 Skill，帮我加载并用于复刻【学校全名】【校区全名】。我希望全程在 Agent 中完成创作。请先检查准备条件，能自行完成的直接做；需要我本人登录、申请权限或决定额度的，集中告诉我。
 
-把方括号替换为自己的学校和校区。若 Agent 不能读取仓库，点 **Code → Download ZIP**，解压后把其中含 `SKILL.md` 的整个 `campus-world-build` 文件夹交给它；保留 `references`、`assets`、`scripts` 和 `runtime`，其中 `runtime` 是配套 CLI，不要只复制 SKILL.md。安装位置由所用 Agent 决定，不需要你猜目录。
+把方括号替换为自己的学校和校区。若 Agent 不能读取仓库，点 **Code → Download ZIP**，解压后把其中含 `SKILL.md` 的整个 `campus-world-build` 文件夹交给它；保留 `references`、`assets`、`scripts` ，通过 PATH 使用已安装的 Ultra `awc` CLI，不要只复制 SKILL.md。安装位置由所用 Agent 决定，不需要你猜目录。
 
-首次加载时，Agent 会执行自带的 `scripts/awc.mjs check`，缺依赖时按已有安装授权执行一次 `setup`，然后检查编辑器连接。需要 Node.js 22+（含 npm），检查点助手使用 Python 3；由 Agent 检查和协助配置，不要求你自己拼终端命令。无需另外配置工具服务器。
+首次加载时，Agent 会执行自带的 `scripts/awc.mjs check`，确认本机 Ultra 的 `awc` 可用，然后检查编辑器连接。需要 Node.js 22+（含 npm），检查点助手使用 Python 3；由 Agent 检查和协助配置，不要求你自己拼终端命令。无需另外配置工具服务器。
+
+让 Agent 核对 Skill 是否已被当前工具发现；如果暂时不能自动发现，仍可让它直接读取该文件夹中的 `SKILL.md` 使用。连接编辑器所需的 MCP、CLI 或电脑操作能力由 Agent 检查；本仓库不会自动把它们安装好。
 
 加载完成后，日常启动只需：
 
@@ -67,6 +69,8 @@ Agent 会区分你的投入、机器执行时间和平台等待。没有本项�
 “全程在 Agent 中创作”指你不用手工建场景。Agent 直接运行仓库自带 CLI 操作造世界；编辑器可能需要保持运行。账号、创作权限和可用额度必须真实存在，Skill 不会凭空提供这些资源。当前写入仅支持独立 `AWC-CLI-TEST-*` 工程；正式校园先只读，不能改名绕过。云端模型生成尚未封装为正式 CLI 命令，已有模型可以继续导入与校准，不承诺整校一键完成。
 
 Agent 应先读[开工与时间预估](campus-world-build/references/agent-workbench.md)，自行检查官方指南、当前能力和目标工程。官方入口、社区工具来源和实际分工均在 [CLI 安装与执行](campus-world-build/references/guide-and-cli.md) 与[工具路由](campus-world-build/references/tool-routing.md)中，不需要新手先读完再开始。没有可靠的生成或编辑能力时，它会明确报告卡点，先做能完成的准备，不把清单说成作品。
+
+操作入口优先遵守用户要求：MCP 和 CLI 可用时可通过原生工具施工；未接通时，用户允许且 Agent 具备电脑操作能力，可通过编辑器界面操作。两条路的能力与精度以实际测试为准；如果用户禁止电脑操作，不能自动切换。单独下载本 Skill 不会自动安装或配置 MCP、CLI 或编辑器。
 
 ## 给 Agent 与进阶使用者
 
