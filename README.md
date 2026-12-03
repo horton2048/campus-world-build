@@ -16,11 +16,13 @@
 
 ## 最快开始：先把这句话交给 Agent
 
-使用能读取文件、联网并操作电脑或编辑工具的 Agent。只有文字聊天能力，暂时只能完成研究和方案，不能直接建出场景。
+使用能读取 Skill、联网查资料/看图并运行本地命令的 Agent（例如 Codex、dsh、Kimi Code；具体宿主逐一验证）。只有文字聊天能力，暂时只能完成研究和方案，不能直接建出场景。
 
 > 请读取 https://github.com/horton2048/campus-world-build 中的 Skill，帮我加载并用于复刻【学校全名】【校区全名】。我希望全程在 Agent 中完成创作。请先检查准备条件，能自行完成的直接做；需要我本人登录、申请权限或决定额度的，集中告诉我。
 
-把方括号替换为自己的学校和校区。若 Agent 不能读取仓库，点 **Code → Download ZIP**，解压后把其中含 `SKILL.md` 的整个 `campus-world-build` 文件夹交给它；保留 `references`、`assets` 和 `scripts`。安装位置由所用 Agent 决定，不需要你猜目录。
+把方括号替换为自己的学校和校区。若 Agent 不能读取仓库，点 **Code → Download ZIP**，解压后把其中含 `SKILL.md` 的整个 `campus-world-build` 文件夹交给它；保留 `references`、`assets`、`scripts` 和 `runtime`，其中 `runtime` 是配套 CLI，不要只复制 SKILL.md。安装位置由所用 Agent 决定，不需要你猜目录。
+
+首次加载时，Agent 会执行自带的 `scripts/awc.mjs check`，缺依赖时按已有安装授权执行一次 `setup`，然后检查编辑器连接。需要 Node.js 22+（含 npm），检查点助手使用 Python 3；由 Agent 检查和协助配置，不要求你自己拼终端命令。无需另外配置工具服务器。
 
 加载完成后，日常启动只需：
 
@@ -62,9 +64,9 @@ Agent 会区分你的投入、机器执行时间和平台等待。没有本项�
 
 ## Agent 工作台需要什么
 
-“全程在 Agent 中创作”指你不用手工建场景。Agent 仍会调用造世界工具，或自动操作后台编辑器；编辑器可能需要保持运行。账号、创作权限和可用额度必须真实存在，Skill 不会凭空提供这些资源。
+“全程在 Agent 中创作”指你不用手工建场景。Agent 直接运行仓库自带 CLI 操作造世界；编辑器可能需要保持运行。账号、创作权限和可用额度必须真实存在，Skill 不会凭空提供这些资源。当前写入仅支持独立 `AWC-CLI-TEST-*` 工程；正式校园先只读，不能改名绕过。云端模型生成尚未封装为正式 CLI 命令，已有模型可以继续导入与校准，不承诺整校一键完成。
 
-Agent 应先读[开工与时间预估](campus-world-build/references/agent-workbench.md)，自行检查官方指南、当前能力和目标工程。官方入口、社区工具来源和实际分工均在 [Skill 的工具说明](campus-world-build/references/guide-and-mcp.md) 与[工具路由](campus-world-build/references/tool-routing.md)中，不需要新手先读完再开始。没有可靠的生成或编辑能力时，它会明确报告卡点，先做能完成的准备，不把清单说成作品。
+Agent 应先读[开工与时间预估](campus-world-build/references/agent-workbench.md)，自行检查官方指南、当前能力和目标工程。官方入口、社区工具来源和实际分工均在 [CLI 安装与执行](campus-world-build/references/guide-and-cli.md) 与[工具路由](campus-world-build/references/tool-routing.md)中，不需要新手先读完再开始。没有可靠的生成或编辑能力时，它会明确报告卡点，先做能完成的准备，不把清单说成作品。
 
 ## 给 Agent 与进阶使用者
 
@@ -75,8 +77,8 @@ Agent 应先读[开工与时间预估](campus-world-build/references/agent-workb
 
 ## 验证与许可
 
-目前依据真实北工大制作过程沉淀；检查点工具 18 项离线回归已通过，独立 Agent 在合成工程中验证过启动、恢复与补漏。这些验证不等于新校园已全程自动生成，也不替代真实画面、接地、手机或多人运行验收。
+目前依据真实北工大制作过程沉淀；检查点工具 18 项离线回归、CLI 入口 9 项回归已通过，独立 Agent 在合成工程中验证过启动、恢复与补漏。这些验证不等于新校园已全程自动生成，也不替代真实画面、接地、手机或多人运行验收。
 
-本地记录机制可用 `python3 -B -m unittest discover -s tests -v` 验证，不调用编辑器、不消耗生成额度。自带脚本使用 Python 标准库；`inspect_glb.py` 仅检查模型容器，`campus_checkpoint.py` 仅管理记录，两者都不是生成服务。
+本地记录机制可用 `python3 -B -m unittest discover -s tests -v` 验证；直接 CLI 入口可用 `node --test tests/test-cli-launcher.mjs` 验证。两者不调用编辑器、不消耗生成额度。首次依赖安装、真实教室只读场景探测、GLB 结构检查及不调用额外 Agent 的 spec 编译已在本机 Mac 验证；不据此声称 dsh/Kimi Code 宿主或 Windows 已端到端通过。记录/GLB 检查脚本使用 Python 标准库；CLI 启动器使用 Node.js，自带执行代码按 lockfile 安装依赖；`inspect_glb.py` 仅检查模型容器，`campus_checkpoint.py` 仅管理记录，两者都不是生成服务。
 
-原创代码与文档按 [MIT License](LICENSE) 开源。仓库不含私人聊天、校园图片、场景数据、编辑器或第三方 MCP；第三方工具与素材遵循各自许可。Skill 不会在 Agent 已停止后自行后台运行，也不默认创建定时任务或公开发布作品。
+原创 Skill、记录脚本与启动器按 [MIT License](LICENSE) 开源。配套执行快照的来源与第三方声明见 [runtime/NOTICE.md](campus-world-build/runtime/NOTICE.md)，不能把主仓库许可扩张为上游代码的新授权。仓库不含私人聊天、校园图片、场景数据、编辑器安装包或登录态；第三方工具与素材遵循各自许可。Skill 不会在 Agent 已停止后自行后台运行，也不默认创建定时任务或公开发布作品。

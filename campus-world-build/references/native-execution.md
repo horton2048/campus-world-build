@@ -12,6 +12,7 @@
 | 资产 | `library search/fetch/snapshot`、`asset inspect/import`、`resource *` |
 | 摆放 | `surface geometry/sample`、`layout *`、`scene edit-inspect/edit-apply` |
 | 地形 | `terrain survey/sample/flatten-plan/flatten/smooth-plan/smooth` |
+| 按地图轮廓生成整图 | 官方 `authoring` 地图资源、预制体及 `official scene-*` 导入保存，先读 [整图轮廓地形](map-contour-terrain.md)；不等同高度场笔刷 |
 | 正常试玩与实图 | `runtime start/status/input/observe/media/stop` |
 | 质量与续做 | `world quality-*`、原任务 `world reconcile/resume` |
 
